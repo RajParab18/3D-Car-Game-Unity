@@ -1,0 +1,53 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class SceneSwitcher : MonoBehaviour
+{
+
+    [SerializeField] CanvasGroup canvasGroup;
+    [SerializeField] float speed = 1f;
+
+    private void Awake()
+    {
+        canvasGroup.alpha = 1f;
+    }
+
+    private void Start()
+    {
+        StartCoroutine(FadeIn());
+        
+    }
+
+    IEnumerator FadeIn()
+    {
+        while(canvasGroup.alpha>0f)
+        {
+            canvasGroup.alpha -= speed*Time.unscaledDeltaTime;
+            yield return null;
+        }
+    }
+
+    IEnumerator FadeOut(string sceneName)
+    {
+        while(canvasGroup.alpha<1f)
+        {
+            canvasGroup.alpha += speed * Time.unscaledDeltaTime;
+            yield return null;
+        }
+        SceneManager.LoadScene(sceneName);
+    }
+
+
+    public void SceneLoader(string sceneName)
+    {
+        StartCoroutine(FadeOut(sceneName));
+        
+    }
+
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
+}
